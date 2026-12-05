@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 · Munch ate this page · Tube Search</title>
+<!-- One monster 404 page for all three addresses (Dec 4 2026, Craig: "a really cool animated and motion 404 page ... a furry monster ... full god mode").
+     The website (GitHub Pages) shows this file; the members server and app.tubesearch.app send a copy of it (app/make_404.py writes
+     server/src/monster404.js from this file). The buttons change by address (see LINKS below). Files live on tubesearch.app/m404/. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#170B2F;--vio:#7B2CFF;--mag:#FF2EB8;--gold:#FFB21E;--lime:#D4FF3A;--ink:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:600 18px/1.45 Fredoka,system-ui,sans-serif;overflow:hidden}
+body{display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+/* background: glows, stars, drifting paper scraps */
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.g1{width:46vmax;height:46vmax;background:#5a1fc4;left:-12vmax;top:-14vmax}
+.g2{width:40vmax;height:40vmax;background:#c21d8e;right:-14vmax;bottom:-16vmax;animation-duration:22s;opacity:.4}
+.g3{width:26vmax;height:26vmax;background:#2b1a8a;left:40%;top:55%;animation-duration:26s;opacity:.45}
+@keyframes drift{to{transform:translate(6vmax,4vmax) scale(1.15)}}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.scrap{position:absolute;top:-80px;width:34px;height:42px;opacity:.5;animation:fall linear infinite}
+.scrap svg{width:100%;height:100%;animation:spin 6s linear infinite}
+@keyframes fall{to{transform:translateY(calc(100vh + 160px))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* layout */
+.wrap{position:relative;z-index:2;width:min(1180px,94vw);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:2vw}
+/* fast pokes: no blue select highlight, no focus box (keyboard users still get a soft ring) */
+.stage,.stage *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.stage video::selection,.stage img::selection{background:transparent}
+.stage:focus{outline:none}
+.stage:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(212,255,58,.35);border-radius:50%}
+.stage video,.stage img{pointer-events:none}
+.stage{position:relative;aspect-ratio:1;width:min(100%,78vh);justify-self:center;cursor:pointer;transform-style:preserve-3d;transition:transform .25s}
+.stage .halo{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(255,46,184,.28),rgba(123,44,255,.18) 45%,transparent 70%);animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.07);opacity:.75}}
+.stage video,.stage img.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;
+  -webkit-mask:radial-gradient(circle at 50% 50%,#000 56%,transparent 71%);mask:radial-gradient(circle at 50% 50%,#000 56%,transparent 71%);transition:opacity .14s}
+.stage video.off{opacity:0}
+.stage.jiggle{animation:jig .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes jig{0%{transform:scale(1)}25%{transform:scale(1.07,.93)}50%{transform:scale(.95,1.06)}75%{transform:scale(1.03,.98)}100%{transform:scale(1)}}
+.floor{position:absolute;left:22%;right:22%;bottom:6%;height:7%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),transparent 70%);filter:blur(4px)}
+/* the 404 */
+.side{position:relative;text-align:left}
+.four{display:flex;gap:.04em;font:400 clamp(96px,17vw,230px)/.9 'Luckiest Guy',Fredoka,sans-serif;letter-spacing:.02em;margin:0 0 6px;user-select:none}
+.four span{display:inline-block;color:var(--gold);opacity:0;
+  text-shadow:0 1px 0 #ffc94a,0 2px 0 #f5a50f,0 3px 0 #ef9a07,0 4px 0 #e58d00,0 5px 0 #d97f00,0 6px 0 #c56f00,0 7px 0 #b06000,0 8px 0 #9b5300,0 9px 0 #7d4200,0 10px 0 #5c3000,0 18px 22px rgba(0,0,0,.55),0 0 40px rgba(255,178,30,.35)}
+.four span:nth-child(2){color:var(--mag);text-shadow:0 1px 0 #ff5cc9,0 2px 0 #f02aa9,0 3px 0 #e2239c,0 4px 0 #d31c8f,0 5px 0 #c31682,0 6px 0 #b11174,0 7px 0 #9c0c66,0 8px 0 #860858,0 9px 0 #6d0548,0 10px 0 #530336,0 18px 22px rgba(0,0,0,.55),0 0 40px rgba(255,46,184,.4);
+  -webkit-mask:radial-gradient(circle at 88% 14%,transparent 0 13%,#000 13.5%),radial-gradient(circle at 100% 30%,transparent 0 12%,#000 12.5%),radial-gradient(circle at 76% 2%,transparent 0 11%,#000 11.5%);-webkit-mask-composite:source-in;mask:radial-gradient(circle at 88% 14%,transparent 0 13%,#000 13.5%),radial-gradient(circle at 100% 30%,transparent 0 12%,#000 12.5%),radial-gradient(circle at 76% 2%,transparent 0 11%,#000 11.5%);mask-composite:intersect}
+.four.on span{opacity:1;animation:wob 2.6s ease-in-out infinite}
+.four.on span:nth-child(2){animation-delay:.2s}.four.on span:nth-child(3){animation-delay:.4s}
+@keyframes wob{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-10px) scale(1.03)}}
+.four span:hover{animation:boing .7s cubic-bezier(.3,1.8,.5,1)!important;cursor:pointer}
+@keyframes boing{30%{transform:scale(1.25,.75)}60%{transform:scale(.85,1.2) translateY(-24px)}100%{transform:none}}
+h1{font:400 clamp(30px,3.6vw,50px)/1.05 'Luckiest Guy',Fredoka,sans-serif;margin:8px 0 10px;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--lime);display:inline-block;animation:nod 2.2s ease-in-out infinite}
+@keyframes nod{50%{transform:rotate(-4deg) scale(1.06)}}
+p.sub{margin:0 0 24px;color:#e8dcff;font-size:clamp(17px,1.5vw,21px);max-width:30em}
+.btns{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;text-decoration:none;font:700 19px Fredoka,sans-serif;transition:transform .2s cubic-bezier(.3,1.7,.5,1),box-shadow .2s}
+.btn:hover{transform:translateY(-4px) scale(1.04)}
+.btn.main{color:#1a0b2e;background:linear-gradient(135deg,var(--gold),#ff7a2f 55%,var(--mag));box-shadow:0 10px 30px rgba(255,46,184,.45),inset 0 -4px 0 rgba(0,0,0,.18)}
+.btn.main::after{content:"";position:absolute;inset:-4px;border-radius:inherit;border:3px solid var(--gold);opacity:0;animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+.btn.alt{color:#fff;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.28)}
+.btn.alt:hover{background:rgba(255,255,255,.16)}
+.btn svg{width:20px;height:20px}
+.btn.got{animation:gotit .9s cubic-bezier(.3,1.8,.5,1)}
+@keyframes gotit{0%{transform:scale(1)}30%{transform:scale(1.22) rotate(-3deg)}60%{transform:scale(.94) rotate(2deg)}100%{transform:scale(1)}}
+/* handwritten note with a drawn arrow */
+.note{position:absolute;z-index:4;font:700 clamp(24px,2.4vw,34px)/1 Caveat,cursive;color:#ffe14d;transform:rotate(-8deg);pointer-events:none;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.4);opacity:0;transition:opacity .4s}
+.note.on{opacity:1;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(-8deg) translateY(-8px)}}
+.note svg{display:block;width:90px;height:60px;margin:2px 0 0 26px}
+.note path{stroke:#ffe14d;stroke-width:3.5;fill:none;stroke-linecap:round;stroke-dasharray:160;stroke-dashoffset:160;animation:draw 1s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#pokeNote{left:2%;top:10%}
+/* comic pops when he giggles */
+.gas{position:fixed;z-index:7;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(150,220,60,.55),rgba(110,190,40,.25) 55%,transparent 72%);filter:blur(6px)}
+#tapPlay{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);display:none;align-items:center;gap:10px;padding:16px 24px;border:0;border-radius:999px;cursor:pointer;
+  font:700 19px Fredoka,sans-serif;color:#1a0b2e;background:linear-gradient(135deg,var(--lime),#ffe14d);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 6px rgba(212,255,58,.25);animation:ask 1.4s ease-in-out infinite}
+#tapPlay svg{width:22px;height:22px}
+.pow{position:absolute;z-index:5;font:400 clamp(26px,3vw,40px) 'Luckiest Guy',sans-serif;color:#fff;-webkit-text-stroke:2px #2a0b4a;paint-order:stroke;pointer-events:none;animation:powf 1.3s ease-out forwards}
+@keyframes powf{0%{transform:scale(0) rotate(var(--r));opacity:1}20%{transform:scale(1.2) rotate(var(--r))}100%{transform:translateY(-90px) scale(1) rotate(var(--r));opacity:0}}
+/* sound pill + top corner */
+.top{position:fixed;z-index:6;top:16px;right:16px;display:flex;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.25);background:rgba(23,11,47,.7);color:#fff;font:700 15px Fredoka,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+.pill svg{width:18px;height:18px}
+.pill.ask{border-color:var(--lime);color:var(--lime);animation:ask 1.4s ease-in-out infinite}
+@keyframes ask{50%{transform:scale(1.07);box-shadow:0 0 22px rgba(212,255,58,.45)}}
+.brand{position:fixed;z-index:6;top:18px;left:18px;display:flex;align-items:center;gap:10px;text-decoration:none;font:400 20px 'Luckiest Guy',sans-serif;letter-spacing:.02em}
+.brand img{width:34px;height:34px}
+.brand b{background:linear-gradient(90deg,#fff,#ffb3ea);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:400}
+/* flying page + burst bits */
+.fly{position:fixed;z-index:8;width:64px;height:80px;pointer-events:none}
+.bit{position:fixed;z-index:7;pointer-events:none;border-radius:3px}
+body.shake .wrap{animation:shake .45s}
+@keyframes shake{20%{transform:translate(-9px,5px) rotate(-1deg)}40%{transform:translate(8px,-6px) rotate(1deg)}60%{transform:translate(-6px,4px)}80%{transform:translate(4px,-2px)}}
+.foot{position:fixed;z-index:6;bottom:12px;left:0;right:0;text-align:center;font:600 13px Fredoka,sans-serif;color:rgba(255,255,255,.45)}
+.foot button{all:unset;cursor:pointer;color:rgba(255,255,255,.75);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:820px){
+  html,body{overflow:auto}body{place-items:start center}
+  .wrap{grid-template-columns:1fr;gap:0;padding:70px 0 60px;text-align:center}
+  .stage{width:min(88vw,46vh)}.side{text-align:center}
+  .four{justify-content:center;font-size:clamp(84px,26vw,150px);margin-top:-8px}
+  .btns{justify-content:center}p.sub{margin-left:auto;margin-right:auto}
+  #pokeNote{left:0;top:2%}.note svg{width:64px;height:44px}
+  .brand span{display:none}
+  .foot{position:relative;bottom:auto;padding:0 16px 24px}
+}
+</style>
+</head>
+<body>
+<div class="sky"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><canvas id="stars"></canvas></div>
+<a class="brand" id="brand" href="https://tubesearch.app/"><img src="https://tubesearch.app/img/brand/icon-128.png" alt=""><span><b>Tube Search</b></span></a>
+<div class="top"><button class="pill ask" id="snd" type="button" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="sndW" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path id="sndX" d="m16 9 6 6m0-6-6 6"/></svg><span id="sndT">Tap for sound</span></button></div>
+
+<main class="wrap">
+  <div class="stage" id="stage" role="button" tabindex="0" aria-label="Poke the monster">
+    <div class="halo"></div><div class="floor"></div>
+    <img class="pv" id="pv" draggable="false" alt="A fluffy purple monster chewing on a page">
+    <video id="vA" muted playsinline preload="auto"></video>
+    <video id="vB" class="off" muted playsinline preload="auto"></video>
+    <div class="note" id="pokeNote">poke his belly!<svg viewBox="0 0 90 60"><path d="M6 6 C 30 10, 60 20, 74 48 M62 40 L75 50 L80 34"/></svg></div>
+  </div>
+  <div class="side">
+    <div class="four" id="four" aria-label="404"><span>4</span><span>0</span><span>4</span></div>
+    <h1>Oops. <em>Munch</em> ate this page.</h1>
+    <p class="sub" id="sub">Sorry about that. He gets snacky. The page you wanted is somewhere in his belly now, so let's get you somewhere better.</p>
+    <div class="btns" id="btns"></div>
+  </div>
+</main>
+<div class="foot">Error 404: page not found (and not coming back). <button id="again" type="button">Watch him eat it again</button></div>
+
+<script>
+(function(){
+var H = location.hostname, LOCAL = /^(localhost|127\.0\.0\.1)$/.test(H);
+var BASE = LOCAL ? '/website/m404/' : (H === 'tubesearch.app' || H === 'www.tubesearch.app') ? '/m404/' : 'https://tubesearch.app/m404/';
+// Buttons by address. The first one is where Munch coughs the page back up.
+var HOME = {t:'Take me home', u:'https://tubesearch.app/', i:'home'}, MEM = {t:'Members area', u:'https://members.tubesearch.app/', i:'user'},
+    APP = {t:'Open Tube Search', u:'https://app.tubesearch.app/', i:'play'};
+var LINKS = /^app\./.test(H) ? [APP, MEM] : (/^members\./.test(H) || /workers\.dev$/.test(H)) ? [MEM, HOME] : [HOME, MEM];
+var IC = {home:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/>', user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', play:'<path d="M7 4v16l13-8z"/>'};
+var btns = document.getElementById('btns');
+LINKS.forEach(function(l, k){ var a = document.createElement('a'); a.className = 'btn ' + (k ? 'alt' : 'main'); a.href = l.u;
+  a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + IC[l.i] + '</svg>' + l.t;
+  a.addEventListener('mouseenter', function(){ sfx('pop', .5) }); btns.appendChild(a) });
+document.getElementById('brand').href = LINKS[0] === APP ? HOME.u : LINKS[0] === MEM ? HOME.u : HOME.u;
+
+/* ---------- sound (browsers allow it only after a tap or click) ---------- */
+var AC = null, BUF = {}, ON = false, MUS = null, MG = null, NAMES = ['fart','step','skid','bite','gulp','burp','giggle','cough','hiccup','boing','pop','popup','bounce','whoosh','impact','rip','sparkle','music'];
+function loadAll(){ NAMES.forEach(function(n){ if (BUF[n] !== undefined) return; BUF[n] = null;
+  fetch(BASE + n + '.mp3').then(function(r){ return r.arrayBuffer() }).then(function(b){ return AC.decodeAudioData(b) }).then(function(d){ BUF[n] = d; if (n === 'music' && ON) music() }).catch(function(){}) }) }
+function sfx(n, v, rate){ if (!ON || !AC || !BUF[n]) return; var s = AC.createBufferSource(), g = AC.createGain(); s.buffer = BUF[n]; s.playbackRate.value = rate || 1; g.gain.value = v == null ? .9 : v; s.connect(g).connect(AC.destination); s.start() }
+function music(){ if (MUS || !BUF.music) return; MUS = AC.createBufferSource(); MG = AC.createGain(); MUS.buffer = BUF.music; MUS.loop = true; MG.gain.value = 0; MUS.connect(MG).connect(AC.destination); MUS.start(); MG.gain.linearRampToValueAtTime(.32, AC.currentTime + 1.5) }
+var pill = document.getElementById('snd');
+function paintPill(){ pill.classList.toggle('ask', !ON); document.getElementById('sndT').textContent = ON ? 'Sound on' : AC ? 'Sound off' : 'Tap for sound';
+  document.getElementById('sndX').style.display = ON ? 'none' : ''; document.getElementById('sndW').style.display = ON ? '' : 'none' }
+// iPhone: page sound is muted by the silent switch unless the audio session says "playback" (iOS 17+), or an <audio> element is
+// playing (older iOS). A tap only counts when the finger lifts (touchend / click), not on touch-down.
+var KEEP = null;
+function iosUnmute(){
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback' } catch (e) {}
+  if (KEEP || !/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) || !('ontouchend' in document)) return;
+  var n = 4410, b = new ArrayBuffer(44 + n * 2), d = new DataView(b), w = function(o, t){ for (var i = 0; i < t.length; i++) d.setUint8(o + i, t.charCodeAt(i)) };
+  w(0, 'RIFF'); d.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+  d.setUint32(24, 44100, true); d.setUint32(28, 88200, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); w(36, 'data'); d.setUint32(40, n * 2, true);
+  KEEP = new Audio(URL.createObjectURL(new Blob([b], {type:'audio/wav'}))); KEEP.loop = true; KEEP.setAttribute('playsinline', '');
+  var pr = KEEP.play(); if (pr && pr.catch) pr.catch(function(){ KEEP = null }) }
+function soundOn(){ try { iosUnmute(); if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); loadAll() }
+  AC.resume(); var z = AC.createBuffer(1, 1, 22050), zs = AC.createBufferSource(); zs.buffer = z; zs.connect(AC.destination); zs.start(0); ON = true; if (MG) MG.gain.linearRampToValueAtTime(.32, AC.currentTime + .4); else music(); } catch (e) {} paintPill() }
+function soundOff(){ ON = false; if (MG && AC) MG.gain.linearRampToValueAtTime(0, AC.currentTime + .3); paintPill() }
+pill.addEventListener('click', function(e){ e.stopPropagation(); if (ON) { soundOff(); return } soundOn(); if (state === 'idle' && !introWithSound) { introWithSound = true; setTimeout(playIntro, 350) } });
+var introWithSound = false;
+// any first tap anywhere turns sound on (scrolling doesn't count for browsers)
+function first(e){ if (pill.contains(e.target)) return; if (!AC || AC.state !== 'running') soundOn();
+  if (AC && AC.state === 'running') ['touchend','click','keydown'].forEach(function(k){ document.removeEventListener(k, first, true) }) }
+['touchend','click','keydown'].forEach(function(k){ document.addEventListener(k, first, true) });   // keeps trying until the phone really lets sound play
+paintPill();
+
+/* ---------- the monster: two video players that swap without a flash ---------- */
+var vA = document.getElementById('vA'), vB = document.getElementById('vB'), cur = vA, nxt = vB, state = 'intro', cues = [], ended = null;
+document.getElementById('pv').src = BASE + 'poster.webp';
+// Phones (iPhone above all) don't load a video until play is pressed, so press play at once and show the clip when it really moves.
+// If the phone refuses to play by itself (Low Power Mode, data saver), a big "Tap to watch Munch" button starts it.
+var owner = null;   // the video the cues belong to
+function show(name, loop, onEnd, cueList){
+  var v = nxt; v.loop = !!loop; v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+  v.src = BASE + name + '.mp4'; owner = v; cues = (cueList || []).map(function(c){ return {t:c[0], f:c[1], done:false} }); ended = onEnd || null;
+  var done = false, swap = function(){ if (done || v.currentTime <= 0) return; done = true; v.removeEventListener('timeupdate', swap); v.removeEventListener('playing', swap);
+    if (v !== cur) { v.classList.remove('off'); cur.classList.add('off'); var old = cur; setTimeout(function(){ old.pause() }, 160); cur = v; nxt = old }
+    document.getElementById('pv').style.opacity = 0; tapBtn(false) };
+  v.addEventListener('playing', swap); v.addEventListener('timeupdate', swap);
+  try { v.load() } catch (e) {}
+  var pr = v.play(); if (pr && pr.catch) pr.catch(function(err){ if (owner === v && err && err.name === 'NotAllowedError') tapBtn(true) }) }
+var tb = null;
+function tapBtn(on){
+  if (!tb) { tb = document.createElement('button'); tb.id = 'tapPlay'; tb.type = 'button';
+    tb.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Tap to watch Munch';
+    tb.addEventListener('click', function(e){ e.stopPropagation(); if (!AC) soundOn(); tapBtn(false); owner && owner.play() }); stage.appendChild(tb) }
+  tb.style.display = on ? 'flex' : 'none' }
+function tick(){ if (owner && owner === cur && !cur.paused) { var t = cur.currentTime; cues.forEach(function(c){ if (!c.done && t >= c.t) { c.done = true; c.f() } }) } requestAnimationFrame(tick) }
+requestAnimationFrame(tick);
+[vA, vB].forEach(function(v){ v.addEventListener('ended', function(){ if (v === cur && ended) { var f = ended; ended = null; f() } }) });
+
+var four = document.getElementById('four'), stage = document.getElementById('stage'), note = document.getElementById('pokeNote'), shown404 = false;
+// Left alone for 20 s, he does the fart by himself (then every 35 s)
+var bored = null, farted = false;
+function idle(){ state = 'idle'; show('idle', true); setTimeout(function(){ note.classList.add('on') }, 600);
+  clearTimeout(bored); bored = setTimeout(function(){ if (state === 'idle') fart(true) }, farted ? 35000 : 20000) }
+function fart(alone){ state = 'fart'; farted = true; clearTimeout(bored); note.classList.remove('on');
+  show('fart', false, function(){ setNote(alone ? 'poke his belly!' : 'one more poke...'); idle() },
+    [[1.6,function(){ sfx('whoosh',.45) }],[2.5,function(){ sfx('bounce',.7,.8) }],[2.72,function(){ sfx('bounce',.7,.9) }],
+     [2.95,function(){ sfx('fart',1); gas(); stage.classList.remove('jiggle'); void stage.offsetWidth; stage.classList.add('jiggle'); setNote('ew, Munch!'); note.classList.add('on') }],
+     [3.9,function(){ sfx('whoosh',.45,.9) }],[4.4,function(){ powTxt('OOPS!') }]]) }
+function setNote(t){ note.firstChild.nodeValue = t }
+function gas(){ var r = stage.getBoundingClientRect();
+  for (var i = 0; i < 7; i++) { var g = document.createElement('div'); g.className = 'gas'; var z = 90 + Math.random() * 140;
+    g.style.cssText = 'width:' + z + 'px;height:' + z + 'px;left:' + (r.left + r.width * .5 - z / 2) + 'px;top:' + (r.top + r.height * .62 - z / 2) + 'px';
+    document.body.appendChild(g); var dx = (Math.random() - .3) * innerWidth * .7, dy = -80 - Math.random() * 260;
+    g.animate([{transform:'scale(.2)', opacity:0},{transform:'scale(1)', opacity:1, offset:.15},{transform:'translate(' + dx + 'px,' + dy + 'px) scale(2.4)', opacity:0}],
+      {duration:3200 + Math.random() * 1600, delay:i * 90, easing:'ease-out', fill:'both'}).onfinish = function(){ this.effect.target.remove() } } }
+// He runs off left, then right, then back, stops dead (run.mp4), then chews, gulps, puffs his cheeks and burps the 404 out (intro.mp4)
+function playIntro(){ state = 'intro'; note.classList.remove('on'); if (!shown404) four.classList.remove('on');
+  var run = [[0.35,function(){sfx('whoosh',.55)}],[1.9,function(){sfx('skid',.7)}],[2.05,function(){sfx('whoosh',.5,1.1)}],[3.25,function(){sfx('skid',.7,1.1)}],[3.85,function(){sfx('bounce',.8,.8)}]];
+  for (var t = 0.45; t < 3.75; t += 0.19) if (!(t > 1.85 && t < 2.1) && !(t > 3.2 && t < 3.4)) run.push([t, function(){ sfx('step', .45, .9 + Math.random() * .3) }]);
+  show('run', false, chew, run) }
+function chew(){ show('intro', false, function(){ fart(true) }, [[0.1,function(){sfx('bite',.8)}],[0.5,function(){sfx('bite',.8,1.1)}],[0.9,function(){sfx('bite',.8,.95)}],[1.3,function(){sfx('bite',.8,1.05)}],
+    [1.8,function(){sfx('gulp',1)}],[2.8,function(){sfx('popup',.5,.8)}],[3.7,blast]]) }
+function blast(){ sfx('burp', 1); sfx('whoosh', .7); setTimeout(function(){ sfx('impact', .8) }, 330);
+  document.body.classList.remove('shake'); void document.body.offsetWidth; document.body.classList.add('shake');
+  var r = stage.getBoundingClientRect(), mx = r.left + r.width * .5, my = r.top + r.height * .36; burst(mx, my, 34);
+  var spans = four.querySelectorAll('span'); four.classList.add('on');
+  spans.forEach(function(s, k){ var b = s.getBoundingClientRect(); var dx = mx - (b.left + b.width / 2), dy = my - (b.top + b.height / 2);
+    s.animate([{transform:'translate(' + dx + 'px,' + dy + 'px) scale(.05) rotate(' + (k * 120 - 120) + 'deg)', opacity:0},
+      {transform:'translate(0,0) scale(1.25) rotate(' + (k - 1) * 6 + 'deg)', opacity:1, offset:.7}, {transform:'none', opacity:1}],
+      {duration:900, delay:k * 110, easing:'cubic-bezier(.2,1.4,.4,1)', fill:'backwards'});
+    setTimeout(function(){ sfx('pop', .7, 1 + k * .12) }, 650 + k * 110) });
+  shown404 = true }
+
+/* poke: giggle twice, the third poke makes him cough the page back up onto the main button */
+var pokes = 0, POW = ['HEE HEE!','TEE HEE!','STOP IT!','HA HA!','THAT TICKLES!'];
+function poke(e){ if (tb && tb.style.display === 'flex') { tapBtn(false); owner && owner.play(); return } if (state === 'giggle' || state === 'cough' || state === 'fart') return; clearTimeout(bored); if (state === 'intro' && !shown404) return;
+  pokes++; note.classList.remove('on');
+  var jig = function(){ stage.classList.remove('jiggle'); void stage.offsetWidth; stage.classList.add('jiggle'); sfx('boing', .8) };
+  if (pokes % 3 === 1) { state = 'giggle'; show('giggle', false, idle, [[0.75,jig],[1.55,function(){ sfx('giggle',.95); pow() }],[2.4,pow]]);
+    setNote('again! he\'s ticklish') }
+  else if (pokes % 3 === 2) { sfx('boing', .6); fart(false) }
+  else { state = 'cough'; show('cough', false, idle, [[0.95,function(){ sfx('hiccup',.9) }],[1.75,function(){ sfx('cough',1); jig() }],[1.95,function(){ sfx('rip',.6); sfx('whoosh',.6) }],[2.2,flyPage]]);
+    document.querySelector('#pokeNote').firstChild.nodeValue = 'poke his belly!' } }
+stage.addEventListener('click', poke);
+stage.addEventListener('mousedown', function(e){ if (e.detail > 1) e.preventDefault() });   // double/triple clicks never select
+stage.addEventListener('click', function(){ try { var g = getSelection(); if (g && g.rangeCount) g.removeAllRanges() } catch (e) {} });
+stage.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke() } });
+function pow(){ powTxt(POW[Math.floor(Math.random() * POW.length)]) }
+function powTxt(t){ var r = stage.getBoundingClientRect(), d = document.createElement('div'); d.className = 'pow'; d.textContent = t;
+  d.style.setProperty('--r', (Math.random() * 30 - 15) + 'deg'); d.style.left = (r.width * (.15 + Math.random() * .5)) + 'px'; d.style.top = (r.height * (.1 + Math.random() * .2)) + 'px';
+  stage.appendChild(d); setTimeout(function(){ d.remove() }, 1400) }
+var PAGE = '<svg viewBox="0 0 64 80"><path d="M6 4h38l14 14v56a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#fff8e7" stroke="#2a0b4a" stroke-width="3"/><path d="M44 4v14h14" fill="#ffe6b0" stroke="#2a0b4a" stroke-width="3"/><path d="M14 30h34M14 40h30M14 50h34M14 60h22" stroke="#c9b6e8" stroke-width="4" stroke-linecap="round"/></svg>';
+function flyPage(){ var r = stage.getBoundingClientRect(), b = btns.firstChild.getBoundingClientRect(), f = document.createElement('div'); f.className = 'fly'; f.innerHTML = PAGE;
+  var x0 = r.left + r.width * .62, y0 = r.top + r.height * .38, x1 = b.left + b.width / 2 - 32, y1 = b.top + b.height / 2 - 40, mx = (x0 + x1) / 2, my = Math.min(y0, y1) - 160;
+  f.style.left = '0px'; f.style.top = '0px'; document.body.appendChild(f);
+  var a = f.animate([{transform:'translate(' + x0 + 'px,' + y0 + 'px) scale(.3) rotate(-40deg)'},{transform:'translate(' + mx + 'px,' + my + 'px) scale(1.3) rotate(320deg)', offset:.5},
+    {transform:'translate(' + x1 + 'px,' + y1 + 'px) scale(.6) rotate(720deg)', opacity:1, offset:.92},{transform:'translate(' + x1 + 'px,' + y1 + 'px) scale(0) rotate(760deg)', opacity:0}],
+    {duration:1150, easing:'cubic-bezier(.45,.05,.4,1)', fill:'forwards'});
+  a.onfinish = function(){ f.remove(); var m = btns.firstChild; m.classList.remove('got'); void m.offsetWidth; m.classList.add('got'); sfx('sparkle', .8); sfx('popup', .6);
+    burst(b.left + b.width / 2, b.top + b.height / 2, 26) } }
+/* paper confetti */
+var COL = ['#FFB21E','#FF2EB8','#D4FF3A','#7B2CFF','#fff8e7','#5ce1ff'];
+function burst(x, y, n){ for (var i = 0; i < n; i++) { var d = document.createElement('div'); d.className = 'bit'; var s = 6 + Math.random() * 10;
+  d.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + s + 'px;height:' + (s * .6) + 'px;background:' + COL[i % COL.length];
+  document.body.appendChild(d); var a = Math.random() * Math.PI * 2, v = 120 + Math.random() * 260, dx = Math.cos(a) * v, dy = Math.sin(a) * v - 120;
+  d.animate([{transform:'translate(-50%,-50%) rotate(0)', opacity:1},{transform:'translate(' + dx + 'px,' + (dy + 260) + 'px) rotate(' + (Math.random() * 900) + 'deg)', opacity:0}],
+    {duration:1100 + Math.random() * 700, easing:'cubic-bezier(.2,.7,.4,1)', fill:'forwards'}).onfinish = function(){ this.effect.target.remove() } } }
+
+document.getElementById('again').addEventListener('click', function(e){ e.stopPropagation(); if (!ON) soundOn(); four.classList.remove('on'); shown404 = false; playIntro() });
+document.querySelectorAll('.four span').forEach(function(s, k){ s.addEventListener('mouseenter', function(){ sfx('bounce', .7, .9 + k * .15) }) });
+
+/* tilt toward the mouse */
+document.addEventListener('pointermove', function(e){ if (matchMedia('(max-width:820px)').matches) return; var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+  stage.style.transform = 'perspective(900px) rotateY(' + (x * 10) + 'deg) rotateX(' + (-y * 8) + 'deg)'; four.style.transform = 'translate(' + (x * -18) + 'px,' + (y * -10) + 'px)' });
+
+/* stars + falling paper scraps */
+var cv = document.getElementById('stars'), cx = cv.getContext('2d'), ST = [];
+function size(){ cv.width = innerWidth; cv.height = innerHeight; ST = []; for (var i = 0; i < 120; i++) ST.push({x:Math.random() * cv.width, y:Math.random() * cv.height, r:Math.random() * 1.6 + .3, p:Math.random() * 6}) }
+size(); addEventListener('resize', size);
+(function tw(t){ cx.clearRect(0, 0, cv.width, cv.height); ST.forEach(function(s){ cx.globalAlpha = .35 + .65 * Math.abs(Math.sin(t / 900 + s.p)); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill() }); requestAnimationFrame(tw) })(0);
+var sky = document.querySelector('.sky');
+for (var i = 0; i < 9; i++) { var s = document.createElement('div'); s.className = 'scrap'; s.innerHTML = PAGE; s.style.left = (Math.random() * 100) + '%';
+  s.style.animationDuration = (14 + Math.random() * 14) + 's'; s.style.animationDelay = (-Math.random() * 28) + 's'; s.style.transform = 'scale(' + (.5 + Math.random() * .6) + ')'; sky.appendChild(s) }
+
+playIntro();
+})();
+</script>
+</body>
+</html>

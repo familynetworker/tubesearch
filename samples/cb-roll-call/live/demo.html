@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Live demo · Saturday Night Roll Call · Trucks CB Sales</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#070b1c;color:#e8eeff;font-family:Inter,sans-serif}
+.app{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr);height:100%;gap:10px;padding:10px}
+@media(max-width:900px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;min-height:100%}}
+.scr{display:flex;flex-direction:column;gap:8px;min-width:0}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar b{font-family:Bungee;font-size:14px;color:#ffc23d;letter-spacing:1px}
+.bar span{font-size:13px;color:#8ea3cf}
+.bar button{margin-left:auto;font:inherit;font-weight:800;font-size:13px;border:0;border-radius:20px;padding:7px 14px;background:linear-gradient(180deg,#ffb23d,#e2531c);color:#1a0a02;cursor:pointer}
+.bar button.on{background:#0f2c18;color:#7dffa6}
+.bar .hear{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:#e8eeff;background:#16224a;border-radius:20px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.bar .hear input{width:auto;margin:0}
+.bar .tnote{margin-left:auto;font-family:Bungee;font-size:13px;color:#ffc23d}
+#talk{background:linear-gradient(180deg,#ff3b47,#b30d1a)!important;color:#fff!important;font-size:15px!important;padding:9px 18px!important;box-shadow:0 0 0 0 rgba(255,43,58,.7);animation:tpulse 1.6s infinite}
+#talk.live{animation:none;background:linear-gradient(180deg,#39ff7a,#0a8f3a)!important;color:#03200d!important}
+@keyframes tpulse{70%{box-shadow:0 0 0 14px rgba(255,43,58,0)}100%{box-shadow:0 0 0 0 rgba(255,43,58,0)}}
+.fit{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 2px #23305e,0 20px 50px rgba(0,0,0,.6)}
+.fit iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0}
+.tips{font-size:13px;color:#8ea3cf;line-height:1.6;background:#0e1530;border:1px solid #23305e;border-radius:12px;padding:10px 14px}
+.tips b{color:#e8eeff}
+.ctl{min-height:0;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px #23305e}
+.ctl iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:900px){.ctl{height:900px}}
+</style></head>
+<body>
+<div class="app">
+  <div class="scr">
+    <div class="bar"><b>WHAT VIEWERS SEE</b><span id="showing">Showing: Roll call</span><span class="tnote">Test transmit ➜</span><button id="talk">🎙️ Talk on the air</button><label class="hear" title="Plays your voice back with a CB radio sound. Use headphones, or your speakers will squeal."><input type="checkbox" id="hear"> 🎧 Hear myself</label><button id="snd" style="margin-left:0">🔊 Turn on sound</button></div>
+    <div class="fit" id="fit"><iframe id="scr" src="rollcall.html?demo=1&clip=1" allow="autoplay" title="Roll call screen"></iframe></div>
+    <div class="tips"><b>Try it:</b> type a caller on the right and press Enter. Then try the 🎙 button on a caller, the sound board, a shout-out, a product, the giveaway wheel and the scene buttons. <b>Watch:</b> when Double O Five (0:22) and Skip Shooter (1:51) come on in the clip, they go on the board by themselves. <b>Talk on the air:</b> tap it and talk into your mic. The screen goes red TX, the needle swings and the transmit meters follow your voice, like keying up your radio. Tick <b>🎧 Hear myself</b> (headphones on!) to hear your voice back through a CB radio sound with a roger beep. <b>Listen (beta):</b> tap Start listening in the LISTEN card to have it write down the clip and suggest check-ins (downloads an 80 MB speech model the first time). <b>Tip:</b> type "Big Wheel" in Handle to see the caller memory fill in the rest. The waterfall and sound are a real clip from a Trucks CB Sales stream (channel 28 DX), and the meters follow its sound. This demo runs only in your browser.</div>
+  </div>
+  <div class="ctl"><iframe id="ctl" src="control.html?demo=1" allow="autoplay; clipboard-write" title="Control panel"></iframe></div>
+</div>
+<script>
+(function(){
+var KEY='tcbRC';
+// first visit: a few callers already on the board, and one regular the memory knows
+if(!localStorage.getItem(KEY)){
+  var t=Date.now();
+  localStorage.setItem(KEY,JSON.stringify({rev:t,view:'live',checkins:[
+    {id:'d1',n:'312',h:'Night Owl',loc:'Lexington, KY',t:t,k:'night owl'},
+    {id:'d2',n:'4410',h:'Gravel Gertie',loc:'Southern Indiana',t:t,k:'gravel gertie',tag:'first'},
+    {id:'d3',n:'88',h:'Hot Rod',loc:'Nashville, TN',t:t,k:'hot rod',tag:3}]}));
+  var d=new Date(), f=function(x){return x.toISOString().slice(0,10);};
+  localStorage.setItem('tcbHist',JSON.stringify({'big wheel':{n:'9',h:'Big Wheel',loc:'Bowling Green, KY',dates:[f(new Date(d-7*864e5)),f(new Date(d-14*864e5)),f(new Date(d-21*864e5))]},
+    'night owl':{n:'312',h:'Night Owl',loc:'Lexington, KY',dates:[f(d)]},'gravel gertie':{n:'4410',h:'Gravel Gertie',loc:'Southern Indiana',dates:[f(d)]},'hot rod':{n:'88',h:'Hot Rod',loc:'Nashville, TN',dates:[f(d)]}}));
+}
+var fit=document.getElementById('fit'), scr=document.getElementById('scr');
+function size(){ scr.style.transform='scale('+(fit.clientWidth/1920)+')'; }
+new ResizeObserver(size).observe(fit); size();
+var PAGES={start:'starting.html',live:'rollcall.html?demo=1&clip=1',brb:'brb.html',night:'goodnight.html'}, NAMES={start:'Starting soon',live:'Roll call',brb:'Be right back',night:'Goodnight'}, view='live';
+function check(){
+  var s={}; try{ s=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){}
+  var v=PAGES[s.view]?s.view:'live';
+  if(v!==view){ view=v; scr.src=PAGES[v]; document.getElementById('showing').textContent='Showing: '+NAMES[v]; }
+}
+window.addEventListener('storage',function(e){ if(e.key===KEY) check(); });
+setInterval(check,800);
+// callers heard in the stream clip go on the board by themselves (demo only), and Double O Five gets the mic while he talks
+var CUES=[{t:22,c:{id:'auto-005',n:'005',h:'Double O Five',loc:'Maryland',k:'double o five'}},{t:111,c:{id:'auto-skip',n:'',h:'Skip Shooter',loc:'Alabama',k:'skip shooter'}}];
+var MIC=[['auto-005',19,24],['auto-005',47,57],['auto-005',106,121],['auto-005',152,158],['auto-005',213,228],['auto-005',260,269]];
+var lastT=0, micOn=null;
+function st(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
+function put(s){ s.rev=Date.now(); localStorage.setItem(KEY,JSON.stringify(s)); }
+setInterval(function(){
+  var v; try{ v=scr.contentWindow.tcbClip; }catch(e){}
+  if(!v || view!=='live') return;
+  var t=v.currentTime, s=st(), ch=false;
+  if(t<lastT-5){ lastT=0; }
+  CUES.forEach(function(q){
+    if(lastT<q.t && t>=q.t){ s.checkins=s.checkins||[];
+      if(!s.checkins.some(function(c){ return (c.k||'')===q.c.k; })){ var c=JSON.parse(JSON.stringify(q.c)); c.t=Date.now(); c.tag='first'; c.auto=1; s.checkins.push(c); ch=true; } }
+  });
+  var want=null; MIC.forEach(function(m){ if(t>=m[1] && t<m[2] && (s.checkins||[]).some(function(c){return c.id===m[0];})) want=m[0]; });
+  if(want!==micOn){
+    if(want){ s.mic={id:want,at:Date.now()}; ch=true; }
+    else if(s.mic && /^auto-/.test(s.mic.id)){ s.mic=null; ch=true; }
+    micOn=want;
+  }
+  lastT=t; if(ch) put(s);
+},400);
+// Hear myself: your voice back through a CB radio sound (thin, a bit gritty, static under it, roger beep when you let go)
+var cb=null, hearBox=document.getElementById('hear');
+hearBox.checked=localStorage.getItem('tcbHear')==='1';
+function cbVoice(ctx,src){
+  var hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=380;
+  var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2900;
+  var pk=ctx.createBiquadFilter(); pk.type='peaking'; pk.frequency.value=1600; pk.Q.value=1.2; pk.gain.value=7;
+  var ws=ctx.createWaveShaper(), curve=new Float32Array(1024); for(var i=0;i<1024;i++){ var x=i/512-1; curve[i]=Math.tanh(x*3.2); } ws.curve=curve;
+  var comp=ctx.createDynamicsCompressor(); comp.threshold.value=-30; comp.ratio.value=8;
+  var out=ctx.createGain(); out.gain.value=0;
+  src.connect(hp); hp.connect(pk); pk.connect(ws); ws.connect(lp); lp.connect(comp); comp.connect(out); out.connect(ctx.destination);
+  // static that rides under your voice
+  var n=ctx.sampleRate*2, b=ctx.createBuffer(1,n,ctx.sampleRate), d=b.getChannelData(0); for(var j=0;j<n;j++) d[j]=Math.random()*2-1;
+  var ns=ctx.createBufferSource(); ns.buffer=b; ns.loop=true; var nf=ctx.createBiquadFilter(); nf.type='bandpass'; nf.frequency.value=1800; nf.Q.value=0.7;
+  var ng=ctx.createGain(); ng.gain.value=0; ns.connect(nf); nf.connect(ng); ng.connect(ctx.destination); ns.start();
+  cb={ctx:ctx,out:out,ng:ng,talking:false,lastLoud:0,since:0};
+}
+function cbTick(lv){
+  if(!cb) return; var on=hearBox.checked, t=cb.ctx.currentTime, now=Date.now();
+  cb.out.gain.setTargetAtTime(on?1.1:0,t,0.03);
+  if(lv>0.1){ if(!cb.talking){ cb.talking=true; cb.since=now; } cb.lastLoud=now; }
+  cb.ng.gain.setTargetAtTime(on&&cb.talking?0.035:0,t,0.05);
+  if(cb.talking && now-cb.lastLoud>450){ cb.talking=false; if(on && now-cb.since>500) roger(cb.ctx); }
+}
+window.__cbRoger=function(){ if(cb) roger(cb.ctx); };
+window.__cbState=function(){ return cb?{gain:cb.out.gain.value,talking:cb.talking,rogers:window.__rogers||0}:null; };
+function roger(ctx){ window.__rogers=(window.__rogers||0)+1;
+  [[1200,0,0.09],[800,0.09,0.12]].forEach(function(q){ var o=ctx.createOscillator(), g=ctx.createGain(); o.type='square'; o.frequency.value=q[0];
+    g.gain.setValueAtTime(0.06,ctx.currentTime+q[1]); g.gain.setValueAtTime(0,ctx.currentTime+q[1]+q[2]); o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime+q[1]); o.stop(ctx.currentTime+q[1]+q[2]+0.02); });
+  var n=ctx.sampleRate*0.25, b=ctx.createBuffer(1,n,ctx.sampleRate), d=b.getChannelData(0); for(var j=0;j<n;j++) d[j]=(Math.random()*2-1)*Math.pow(1-j/n,2)*0.25;
+  var s=ctx.createBufferSource(); s.buffer=b; s.connect(ctx.destination); s.start(ctx.currentTime+0.22);
+}
+hearBox.onchange=function(){ localStorage.setItem('tcbHear',this.checked?'1':'0'); if(this.checked && !talkOn) document.getElementById('talk').click(); };
+// your mic: talk and the screen goes on transmit (TX light, needle, transmit meters follow your voice)
+var talkOn=false, micStream=null, micCtx=null;
+document.getElementById('talk').onclick=function(){
+  var btn=this;
+  if(talkOn){ talkOn=false; if(micStream) micStream.getTracks().forEach(function(t){t.stop();}); if(micCtx) micCtx.close(); cb=null; btn.textContent='🎙️ Talk on the air'; btn.classList.remove('live'); return; }
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}}).then(function(st){
+    micStream=st; talkOn=true; btn.textContent='🎙️ Mic is live: talk! (tap to stop)'; btn.classList.add('live');
+    micCtx=new (window.AudioContext||window.webkitAudioContext)(); var an=micCtx.createAnalyser(); an.fftSize=1024; micCtx.resume(); window.__micDbg=function(){return {state:micCtx.state};};
+    var msrc=micCtx.createMediaStreamSource(st); msrc.connect(an); var buf=new Float32Array(an.fftSize); cbVoice(micCtx,msrc);
+    (function loop(){ if(!talkOn) return; an.getFloatTimeDomainData(buf); var r=0; for(var i=0;i<buf.length;i++) r+=buf[i]*buf[i]; r=Math.sqrt(r/buf.length);
+      var db=20*Math.log10(r+1e-9), lv=Math.max(0,Math.min(1,(db+52)/40));
+      try{ scr.contentWindow.__micLv=lv; scr.contentWindow.__micAt=Date.now(); }catch(e){}
+      cbTick(lv);
+      requestAnimationFrame(loop); })();
+  }).catch(function(e){ btn.textContent='🎙️ Mic blocked: allow it in the address bar'; });
+};
+document.getElementById('snd').onclick=function(){
+  var w=scr.contentWindow; try{ if(w.tcbClipSound) w.tcbClipSound(); if(w.TCBFX) w.TCBFX.play('ding'); }catch(e){}
+  this.textContent='🔊 Sound is on'; this.classList.add('on');
+};
+})();
+</script>
+</body></html>

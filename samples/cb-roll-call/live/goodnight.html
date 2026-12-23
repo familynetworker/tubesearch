@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Goodnight · Trucks CB Sales</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Teko:wght@400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:D7;src:url(https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000;color:#fff;font-family:Teko,sans-serif}
+#bg{position:absolute;inset:0}
+.logo{position:absolute;left:60px;top:40px;width:400px;filter:drop-shadow(0 8px 24px rgba(63,111,224,.7))}
+.logo img{width:100%}
+h1{position:absolute;left:520px;right:60px;top:40px;font-family:Bungee;font-size:84px;line-height:1;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 5px 0 #5a1c0a) drop-shadow(0 0 30px rgba(255,140,40,.7))}
+h1 span{background:linear-gradient(180deg,#fff6d8,#ffc23d 40%,#ff8a2a 70%,#d8401c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nx{position:absolute;left:524px;top:136px;font-size:40px;letter-spacing:3px;color:#7fb0ff;text-shadow:0 0 14px rgba(127,176,255,.8)}
+.stats{position:absolute;left:60px;top:220px;width:560px;display:flex;flex-direction:column;gap:18px}
+.st{border-radius:20px;padding:6px;background:linear-gradient(145deg,#f4f6fb,#8a93a6 22%,#3b4252 48%,#cfd5e2 64%,#5d6577 85%,#eef1f7)}
+.st div{border-radius:15px;background:linear-gradient(180deg,rgba(8,12,30,.95),rgba(3,5,14,.97));padding:14px 22px}
+.st span{display:block;font-family:Bungee;font-size:20px;letter-spacing:3px;color:#8ea3cf}
+.st b{display:block;font-family:D7;font-size:70px;color:#ffc23d;text-shadow:0 0 18px rgba(255,194,61,.8);line-height:1.1}
+.st b.t{font-family:Bungee;font-size:40px;color:#fff;text-shadow:none}
+.st em{font-style:normal;font-size:32px;color:#7fb0ff}
+.roll{position:absolute;left:680px;right:60px;top:200px;bottom:110px;overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+.roll .in{position:absolute;left:0;right:0;top:0}
+.roll h2{text-align:center;font-family:Bungee;font-size:46px;color:#ffc23d;margin:10px 0 26px;letter-spacing:4px}
+.ln{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:baseline;margin:0 auto 18px;max-width:1000px}
+.ln .n{font-family:D7;font-size:44px;color:#ff8a2a;text-align:right;text-shadow:0 0 12px rgba(255,138,42,.7)}
+.ln .h{font-family:Bungee;font-size:46px;line-height:1}
+.ln .h small{display:block;font-family:Teko;font-size:34px;color:#7fb0ff;letter-spacing:1px;margin-top:4px}
+.ln .h i{font-style:normal;font-family:Caveat;font-size:36px;color:#ffc23d;margin-left:12px}
+.end{text-align:center;font-family:Caveat;font-size:70px;color:#ffc23d;margin:60px 0 300px}
+.truck{position:absolute;bottom:72px;width:260px;animation:drive 18s linear infinite;z-index:3}
+.truck img{width:100%;filter:drop-shadow(0 12px 18px rgba(0,0,0,.85));animation:bob 1.2s ease-in-out infinite}
+@keyframes drive{from{left:-300px}to{left:1960px}}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-1deg)}}
+.tick{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,#ff9a3a,#e2531c);overflow:hidden;white-space:nowrap;display:flex;align-items:center}
+.tick .mv{display:inline-block;font-weight:700;font-size:44px;padding-top:6px;color:#1a0a02;animation:mv var(--dur,40s) linear infinite}
+@keyframes mv{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style></head>
+<body>
+<canvas id="bg" width="1920" height="1080"></canvas>
+<div class="logo"><img src="img/logo.png?v=2" alt=""></div>
+<h1><span>THANKS FOR CHECKING IN!</span></h1>
+<div class="nx" id="nx"></div>
+<div class="stats">
+  <div class="st"><div><span>CHECK-INS TONIGHT</span><b id="sC">0</b></div></div>
+  <div class="st"><div><span>STATES ON THE AIR</span><b id="sS">0</b><em id="sD"></em></div></div>
+  <div class="st"><div><span>FARTHEST STATION</span><b class="t" id="sF">-</b><em id="sFm"></em></div></div>
+</div>
+<div class="roll"><div class="in" id="roll"></div></div>
+<div class="truck"><img src="img/radiologo.png" alt=""></div>
+<div class="tick"><div class="mv" id="tk"></div></div>
+<script src="common.js?v=6"></script>
+<script>
+(function(){
+var S=TCB.load(), E=TCB.esc, rev=null, y=0, H=0;
+TCB.sky(document.getElementById('bg'),{horizon:0.8});
+function paint(){
+  var cs=S.checkins||[], T=TCB.tally(S), hh=(+S.hour)%12||12, dn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][S.day];
+  document.getElementById('nx').textContent='SEE YOU NEXT '+dn.toUpperCase()+' · '+hh+':'+('0'+S.min).slice(-2)+(+S.hour<12?' AM ':' PM ')+S.tzName+' · CHANNEL '+S.ch;
+  document.getElementById('sC').textContent=cs.length;
+  document.getElementById('sS').textContent=T.nStates;
+  document.getElementById('sD').textContent=T.nDx?('+ DX: '+Object.keys(T.dx).join(', ')):'';
+  document.getElementById('sF').textContent=T.far?(T.far.c.h||T.far.c.n):'-';
+  document.getElementById('sFm').textContent=T.far?(T.far.g.name+(T.far.mi?' · about '+T.far.mi.toLocaleString()+' miles':' (home state)')):'';
+  var html='<h2>TONIGHT\'S ROLL CALL</h2>'+cs.map(function(c){
+    var tag=c.tag==='first'?'<i>first time!</i>':(c.tag>1?'<i>'+c.tag+' weeks in a row</i>':'');
+    return '<div class="ln"><span class="n">'+E(c.n||'')+'</span><span class="h">'+E(c.h||'')+tag+'<small>'+E(c.loc||'')+'</small></span></div>';
+  }).join('')+'<div class="end">73s and goodnight from Trucks CB Sales!</div>';
+  document.getElementById('roll').innerHTML=html; H=document.getElementById('roll').offsetHeight; y=Math.min(y,0);
+  var one=E(S.ticker||'')+' &nbsp;★&nbsp; '; var tk=document.getElementById('tk'); tk.innerHTML=one+one+one+one; tk.style.setProperty('--dur',Math.max(25,(S.ticker||'').length*0.32)+'s');
+}
+var box=document.querySelector('.roll'), last=performance.now();
+(function scroll(now){ var dt=(now-last)/1000; last=now; y-=dt*55; if(-y>H) y=box.offsetHeight; document.getElementById('roll').style.transform='translateY('+(y+box.offsetHeight*0.6)+'px)'; requestAnimationFrame(scroll); })(last);
+setInterval(function(){ var n=TCB.load(); if(n.rev!==rev){ rev=n.rev; S=n; paint(); } },1000);
+paint();
+})();
+</script>
+</body></html>

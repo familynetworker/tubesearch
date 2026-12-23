@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Faceless Video Director: free Claude skill by Craig Caron</title>
+<meta name="description" content="Type one line. Claude hands you the whole faceless video: titles, thumbnails, hook, script, shot list, voice notes, upload kit and Shorts. Free Claude skill from Tube Search.">
+<meta property="og:title" content="The Faceless Video Director: free Claude skill">
+<meta property="og:description" content="Type one line. Get the whole video plan back. Free download plus install steps.">
+<meta property="og:image" content="img/p01.webp">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0520;--bg2:#160936;--ink:#f4f1ff;--dim:#c3bbe4;--mute:#8a80b5;--lime:#d4ff3a;--pink:#ff2e9a;--cyan:#2ee6ff;--gold:#ffd84a;--vio:#8a5cff;
+ --fh:'Luckiest Guy',sans-serif;--fb:'Fredoka',sans-serif;--fn:'Caveat',cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:var(--fb);color:var(--ink);background:var(--bg);font-size:clamp(18px,1.25vw,21px);line-height:1.55;font-weight:500}
+a{color:inherit}
+img,video{max-width:100%;height:auto;display:block}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70% 55% at 85% -5%,#3a1580 0%,transparent 60%),radial-gradient(60% 50% at -10% 105%,#5a0f5e 0%,transparent 60%)}
+#prog{position:fixed;left:0;top:0;height:4px;width:0;z-index:60;background:linear-gradient(90deg,var(--lime),var(--pink),var(--cyan));box-shadow:0 0 14px var(--pink)}
+main{position:relative;z-index:2}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+h1,h2,h3{font-family:var(--fh);font-weight:400;text-transform:uppercase;line-height:.98;letter-spacing:.01em}
+h2{font-size:clamp(38px,5.4vw,72px);text-shadow:0 6px 30px rgba(255,46,154,.45)}
+.kick{font-family:var(--fh);letter-spacing:.16em;font-size:clamp(13px,1vw,16px);color:var(--lime);text-transform:uppercase}
+.note{font-family:var(--fn);color:var(--gold);font-size:clamp(26px,2.2vw,34px);line-height:1;display:inline-block;transform:rotate(-3deg)}
+.hl{background:linear-gradient(transparent 58%,rgba(255,46,154,.6) 58%,rgba(255,46,154,.6) 92%,transparent 92%) no-repeat;background-size:0 100%;transition:background-size 1s .3s ease}
+.in .hl,.hl.in{background-size:100% 100%}
+.hlg{background:linear-gradient(transparent 58%,rgba(212,255,58,.45) 58%,rgba(212,255,58,.45) 92%,transparent 92%) no-repeat;background-size:0 100%;transition:background-size 1s .5s ease}
+.in .hlg{background-size:100% 100%}
+p+p{margin-top:.9em}
+b{color:#fff}
+
+/* top bar */
+.top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{font-family:var(--fh);letter-spacing:.14em;font-size:18px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand i{width:30px;height:21px;border-radius:6px;background:linear-gradient(135deg,var(--pink),#ff6a3d);position:relative;box-shadow:0 0 18px rgba(255,46,154,.6)}
+.brand i:after{content:'';position:absolute;left:11px;top:5px;border-left:9px solid #fff;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent}
+.free{font-family:var(--fh);font-size:15px;letter-spacing:.1em;color:#1b0f3a;background:var(--lime);padding:8px 14px 6px;border-radius:99px;animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.06)}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:start;padding:4px 0 60px}
+.hero>div:first-child{padding-top:clamp(6px,7vh,80px)}
+.hero h1{font-size:clamp(42px,min(5.4vw,8.6vh),92px);margin:12px 0 16px}
+.hero h1 .ln{display:block;white-space:nowrap}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(-120px) rotate(-14deg);animation:drop .7s cubic-bezier(.2,1.6,.4,1) forwards}
+.hero h1 .pk{color:var(--lime);text-shadow:0 0 30px rgba(212,255,58,.55)}
+@keyframes drop{to{opacity:1;transform:none}}
+.lede{color:var(--dim);max-width:610px;font-size:clamp(18px,min(1.35vw,2.3vh),22px)}
+.lede b{color:#fff}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:24px;position:relative}
+.btn{--c1:var(--pink);--c2:#ff6a3d;position:relative;display:inline-flex;align-items:center;gap:12px;font-family:var(--fh);font-size:clamp(20px,1.7vw,26px);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:#fff;border:0;cursor:pointer;
+ padding:20px 30px 16px;border-radius:18px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 10px 0 #8a0f4f,0 18px 40px rgba(255,46,154,.55);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn:active{transform:translateY(6px);box-shadow:0 4px 0 #8a0f4f,0 8px 20px rgba(255,46,154,.5)}
+.btn:after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+.btn.big{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 10px 0 #8a0f4f,0 18px 40px rgba(255,46,154,.5)}50%{box-shadow:0 10px 0 #8a0f4f,0 18px 70px rgba(255,46,154,.95),0 0 0 8px rgba(255,46,154,.18)}}
+.btn svg{width:28px;height:28px;flex:none}
+.btn.ghost{--c1:#2b1663;--c2:#3e1f8a;box-shadow:0 8px 0 #160936,0 14px 30px rgba(138,92,255,.4);font-size:clamp(17px,1.3vw,21px);padding:16px 24px 12px}
+.btn.ghost:after{display:none}
+.btn.lime{--c1:var(--lime);--c2:#9dff3a;color:#1b0f3a;box-shadow:0 8px 0 #5d7a00,0 14px 30px rgba(212,255,58,.4)}
+.btn.lime:after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent)}
+.cta2{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.btn.pdf{--c1:#0f6b7a;--c2:#1aa3b8;box-shadow:0 8px 0 #07414a,0 14px 30px rgba(46,230,255,.35)}
+.btn.pdf svg{width:24px;height:24px}
+.small{font-size:15px;color:var(--mute);margin-top:14px}
+.small b{color:var(--dim)}
+.tim{position:absolute;pointer-events:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+.cta .tim{position:relative;width:104px;margin:-30px -6px -14px -10px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.arrow{position:absolute;pointer-events:none}
+.arrow path{stroke:var(--gold);stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;stroke-dashoffset:400}
+.in .arrow path,.arrow.go path{animation:draw 1.1s .6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.cta .hand{position:absolute;right:-10px;top:-62px;white-space:nowrap}
+
+/* cover */
+.stage{position:relative;perspective:1200px;display:grid;place-items:center}
+.cover{position:relative;width:min(390px,80vw,calc((100vh - 150px)*.74));transform:rotate(-3deg);transition:transform .35s ease-out;animation:float 6s ease-in-out infinite}
+.cover img{border-radius:14px;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.08)}
+.cover:before{content:'';position:absolute;inset:-3px;border-radius:16px;background:conic-gradient(from var(--a,0deg),var(--pink),var(--vio),var(--cyan),var(--lime),var(--pink));z-index:-1;filter:blur(14px);opacity:.8;animation:spin 6s linear infinite}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -16px}}
+.cover .sheen{position:absolute;inset:0;border-radius:14px;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 60%);background-size:250% 100%;animation:sheen 4s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+.badge{position:absolute;font-family:var(--fh);text-transform:uppercase;color:#1b0f3a;background:var(--gold);border-radius:50%;width:118px;height:118px;display:grid;place-items:center;text-align:center;font-size:19px;line-height:1;right:-30px;top:10px;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:stamp 1s 1.2s cubic-bezier(.2,1.8,.4,1) both,twirl 8s 2.2s linear infinite;}
+.badge:before{content:'';position:absolute;inset:6px;border:2px dashed rgba(27,15,58,.5);border-radius:50%}
+@keyframes stamp{from{opacity:0;scale:3}to{opacity:1;scale:1}}
+@keyframes twirl{to{rotate:360deg}}
+.chip{position:absolute;font-family:var(--fh);font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px 6px;border-radius:12px;background:rgba(22,9,54,.9);border:1.5px solid var(--cyan);color:var(--cyan);box-shadow:0 0 20px rgba(46,230,255,.35);white-space:nowrap;animation:bob 3s ease-in-out infinite}
+.chip.c1{left:-50px;top:70%;animation-delay:-.5s}
+.chip.c2{right:-36px;top:46%;border-color:var(--lime);color:var(--lime);box-shadow:0 0 20px rgba(212,255,58,.35);animation-delay:-1.3s}
+.chip.c3{left:-20px;top:88%;border-color:var(--pink);color:var(--pink);box-shadow:0 0 20px rgba(255,46,154,.35);animation-delay:-2s}
+
+/* marquee */
+.marq{position:relative;z-index:2;overflow:hidden;padding:18px 0;transform:rotate(-2deg);margin:10px -2vw 60px;border-top:2px solid rgba(212,255,58,.5);border-bottom:2px solid rgba(212,255,58,.5);background:linear-gradient(90deg,rgba(255,46,154,.25),rgba(138,92,255,.25),rgba(46,230,255,.25))}
+.marq .row{display:flex;gap:40px;width:max-content;animation:mq 34s linear infinite;font-family:var(--fh);font-size:clamp(22px,2.2vw,32px);text-transform:uppercase;letter-spacing:.04em}
+.marq .row span{display:flex;align-items:center;gap:40px}
+.marq .row span:after{content:'';width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:70px 0}
+.rv{opacity:0;transform:translateY(46px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.letter{max-width:780px;margin:0 auto}
+.letter h2{margin:12px 0 26px}
+.letter p{color:var(--dim)}
+.letter .note{margin:20px 0 6px}
+
+/* demo */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.chat{border-radius:22px;padding:26px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.14);position:relative;min-height:470px}
+.chat:before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:linear-gradient(135deg,var(--pink),var(--vio) 45%,var(--cyan));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.who{font-family:var(--fh);font-size:14px;letter-spacing:.14em;color:var(--mute);margin-bottom:8px;text-transform:uppercase}
+.you{background:#fff;color:#1b0f3a;border-radius:18px 18px 4px 18px;padding:14px 18px;font-weight:600;min-height:58px;margin-bottom:22px}
+.you .cur{display:inline-block;width:3px;height:1.05em;background:var(--pink);vertical-align:-3px;margin-left:2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pack{font-family:var(--fh);font-size:22px;color:var(--lime);letter-spacing:.06em;margin-bottom:12px;opacity:0;transition:opacity .4s}
+.pack.on{opacity:1}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.part{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-weight:600;font-size:16px;opacity:0;transform:scale(.6) translateY(14px);transition:all .35s cubic-bezier(.2,1.6,.4,1)}
+.part.on{opacity:1;transform:none}
+.part i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
+.part i:after{content:'';width:9px;height:5px;border-left:3px solid #1b0f3a;border-bottom:3px solid #1b0f3a;transform:rotate(-45deg) translate(1px,-1px)}
+.demo h2{margin:12px 0 20px}
+.demo p{color:var(--dim)}
+.counter{display:flex;gap:26px;margin-top:28px;flex-wrap:wrap}
+.counter div{text-align:left}
+.counter b{display:block;font-family:var(--fh);font-weight:400;font-size:clamp(44px,4.4vw,64px);line-height:1;color:var(--lime);text-shadow:0 0 24px rgba(212,255,58,.45)}
+.counter span{font-size:15px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+
+/* compare */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:34px}
+.vs .col{border-radius:22px;padding:28px}
+.vs .bad{background:rgba(255,77,94,.08);border:2px solid rgba(255,77,94,.4)}
+.vs .good{background:rgba(212,255,58,.07);border:2px solid rgba(212,255,58,.5);box-shadow:0 0 40px rgba(212,255,58,.12)}
+.vs h3{font-size:clamp(24px,2.2vw,32px);margin-bottom:16px}
+.vs .bad h3{color:#ff6b7a}.vs .good h3{color:var(--lime)}
+.vs li{list-style:none;padding:9px 0 9px 38px;position:relative;color:var(--dim)}
+.vs li:before{content:'';position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%}
+.vs .bad li:before{background:rgba(255,77,94,.25)}
+.vs .bad li:after{content:'';position:absolute;left:7px;top:22px;width:13px;height:3px;background:#ff6b7a;transform:rotate(45deg);box-shadow:0 0 0 0 #ff6b7a}
+.vs .bad li span:after{content:'';position:absolute;left:7px;top:22px;width:13px;height:3px;background:#ff6b7a;transform:rotate(-45deg)}
+.vs .good li:before{background:var(--lime)}
+.vs .good li:after{content:'';position:absolute;left:8px;top:18px;width:10px;height:5px;border-left:3px solid #1b0f3a;border-bottom:3px solid #1b0f3a;transform:rotate(-45deg)}
+.vs li{opacity:0;transform:translateX(-20px);transition:all .5s ease}
+.in .vs li,.vs.in li{opacity:1;transform:none}
+
+/* sample video */
+.sample{display:grid;grid-template-columns:auto 1fr;gap:150px;align-items:center}
+.phone{width:min(300px,70vw);border-radius:38px;padding:12px;background:#140a30;border:3px solid #3a2a6e;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 50px rgba(138,92,255,.35);position:relative;transform:rotate(-4deg);transition:transform .4s}
+.phone:hover{transform:rotate(0) scale(1.03)}
+.phone video{border-radius:28px;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.phone .tim{width:120px;right:-140px;bottom:30px;transform:none}
+.sample h2{margin:12px 0 20px}
+.sample p{color:var(--dim)}
+
+/* install */
+.steps-hd{text-align:center;max-width:820px;margin:0 auto 34px}
+.steps-hd h2{margin:12px 0 16px}
+.steps-hd p{color:var(--dim)}
+.tabs{display:flex;justify-content:center;gap:12px;margin:0 0 30px;flex-wrap:wrap}
+.tab{font-family:var(--fh);font-size:clamp(16px,1.3vw,20px);letter-spacing:.05em;text-transform:uppercase;padding:14px 22px 10px;border-radius:14px;cursor:pointer;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:var(--dim);transition:all .2s}
+.tab.on{background:var(--lime);color:#1b0f3a;border-color:var(--lime);box-shadow:0 0 30px rgba(212,255,58,.45);transform:scale(1.05)}
+.lane{display:none}
+.lane.on{display:block}
+.steps{display:grid;gap:18px;counter-reset:s}
+.step{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;border-radius:20px;padding:22px 26px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);position:relative;overflow:hidden}
+.step:hover{border-color:rgba(212,255,58,.55)}
+.step .n{font-family:var(--fh);font-size:46px;line-height:1;width:72px;height:72px;border-radius:20px;display:grid;place-items:center;padding-top:6px;color:#1b0f3a;background:linear-gradient(135deg,var(--lime),#9dff3a);box-shadow:0 0 26px rgba(212,255,58,.4)}
+.step h3{font-size:clamp(22px,1.9vw,28px);margin-bottom:6px}
+.step p{color:var(--dim);font-size:clamp(17px,1.15vw,19px)}
+.step code,.mbody code{font-family:Consolas,Menlo,monospace;font-size:.88em;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);padding:2px 7px;border-radius:7px;color:var(--cyan);word-break:break-all}
+.ui{font-family:var(--fh);font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:10px 14px 7px;border-radius:10px;background:#fff;color:#1b0f3a;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35);transform:rotate(3deg)}
+.ui.sw{display:flex;align-items:center;gap:10px}
+.ui.sw:after{content:'';width:40px;height:22px;border-radius:99px;background:var(--lime);box-shadow:inset -18px 0 0 2px #fff,inset 0 0 0 2px #9dbb00}
+.tip{margin-top:22px;padding:18px 22px;border-radius:16px;border:2px dashed rgba(255,216,74,.5);color:var(--dim);font-size:17px}
+.tip b{color:var(--gold)}
+.test{margin:34px auto 0;max-width:860px;border-radius:22px;padding:28px;background:rgba(46,230,255,.07);border:2px solid rgba(46,230,255,.45);text-align:center}
+.test h3{font-size:clamp(24px,2vw,30px);color:var(--cyan);margin-bottom:12px}
+.prompt{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.prompt q{quotes:none;background:#fff;color:#1b0f3a;border-radius:14px;padding:14px 18px;font-weight:600;text-align:left;max-width:640px}
+.copy{font-family:var(--fh);font-size:15px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border:0;border-radius:12px;padding:12px 16px 8px;background:var(--cyan);color:#1b0f3a;transition:transform .15s}
+.copy:hover{transform:scale(1.07)}
+.copy.ok{background:var(--lime)}
+.test p{color:var(--dim);font-size:17px}
+.mid{text-align:center;margin-top:34px}
+
+/* final */
+.final{text-align:center;padding:90px 0 120px;position:relative}
+.final h2{font-size:clamp(44px,6.4vw,92px);margin:12px 0 20px}
+.final p{color:var(--dim);max-width:720px;margin:0 auto}
+.final .cta{justify-content:center}
+.final .tim{width:150px;position:relative;margin:0 auto 6px;animation:hop 1.6s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-26px)}55%{transform:translateY(0)}}
+.ps{max-width:780px;margin:56px auto 0;text-align:left;color:var(--dim)}
+.ps p{margin-top:16px}
+.ps b{color:var(--gold);font-family:var(--fh);font-weight:400;letter-spacing:.06em}
+footer{position:relative;z-index:2;text-align:center;padding:30px 0 50px;color:var(--mute);font-size:14px}
+
+/* floating pill */
+.pill{position:fixed;right:22px;bottom:22px;z-index:50;transform:translateY(160%);transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+.pill.show{transform:none}
+.pill .btn{font-size:18px;padding:14px 20px 10px}
+
+/* modal */
+.mo{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(6,2,20,.72);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
+.mo.open{opacity:1;pointer-events:auto}
+.box{width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:26px;background:linear-gradient(170deg,#24104f,#120830);border:2px solid rgba(255,255,255,.14);box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 60px rgba(255,46,154,.25);position:relative;transform:scale(.7) rotate(-3deg);transition:transform .45s cubic-bezier(.2,1.5,.4,1);padding:30px 32px 26px}
+.mo.open .box{transform:none}
+.x{position:absolute;right:16px;top:14px;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.1);color:#fff;font-size:26px;line-height:1;transition:transform .2s,background .2s}
+.x:hover{transform:rotate(90deg);background:var(--pink)}
+.box h2{font-size:clamp(30px,3.6vw,46px);margin:8px 50px 8px 0}
+.box .tabs{justify-content:flex-start;margin:18px 0 18px}
+.dots{display:flex;gap:8px;margin:0 0 16px}
+.dots i{height:8px;flex:1;border-radius:99px;background:rgba(255,255,255,.14);transition:background .3s}
+.dots i.on{background:linear-gradient(90deg,var(--lime),#9dff3a);box-shadow:0 0 12px rgba(212,255,58,.5)}
+.mstep{display:none;min-height:190px}
+.mstep.on{display:block;animation:slide .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes slide{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:none}}
+.mhead{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.mhead .n{font-family:var(--fh);font-size:38px;width:62px;height:62px;flex:none;border-radius:18px;display:grid;place-items:center;padding-top:5px;color:#1b0f3a;background:linear-gradient(135deg,var(--lime),#9dff3a)}
+.mhead h3{font-size:clamp(22px,2.2vw,30px)}
+.mbody{color:var(--dim)}
+.mbody .ui{display:inline-block;margin-top:16px}
+.mnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.mnav .btn{font-size:18px;padding:14px 22px 10px}
+.mnav .done{font-family:var(--fn);color:var(--gold);font-size:28px}
+#confetti{position:fixed;inset:0;z-index:120;pointer-events:none}
+
+@media (max-width:980px){
+ .hero{grid-template-columns:1fr;min-height:0;gap:60px;padding-top:10px}
+ .hero h1 .ln{white-space:normal}
+ .cta .tim{display:none}
+ .demo,.sample,.vs{grid-template-columns:1fr}
+ .sample{gap:50px}
+ .sample .phone{margin:0 auto}
+ .phone .tim{display:none}
+ .cta .hand{position:static;display:block;width:100%;margin-bottom:-6px}
+ .cta .hand+svg{display:none}
+}
+@media (max-width:640px){
+ .step{grid-template-columns:auto 1fr;padding:18px}
+ .step .n{width:56px;height:56px;font-size:34px}
+ .step .ui{grid-column:1/-1;justify-self:start}
+ .parts{grid-template-columns:1fr}
+ .chip{display:none}
+ .badge{width:92px;height:92px;font-size:15px;right:-8px}
+ .box{padding:24px 18px 20px}
+ .pill{left:12px;right:12px;bottom:12px}
+ .pill .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><div class="glow"></div><div id="prog"></div>
+<main>
+<div class="wrap">
+ <header class="top">
+  <a class="brand" href="../../"><i></i>TUBE SEARCH</a>
+  <span class="free">100% free</span>
+ </header>
+
+ <!-- HERO -->
+ <section class="hero" style="padding-top:0">
+  <div>
+   <div class="kick">Free Claude skill · by Craig Caron</div>
+   <h1 id="h1"><span class="ln">Type one line.</span><span class="ln pk">Get the whole video.</span></h1>
+   <p class="lede">This little file turns Claude into a <b>faceless video director</b>. You tell it a topic. It hands back titles, thumbnails, the hook, the full script, a shot for every line, voice notes, your upload kit and three Shorts. <b>No face. No guessing. No staring at a blank page until you question your life choices.</b></p>
+   <div class="cta">
+    <img class="tim" src="../../img/tim/point_r.webp" alt="">
+    <a class="btn big dl" href="faceless-video-director.zip" download>
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 21h16"/></svg>
+     Download the skill
+    </a>
+   </div>
+   <div class="cta2">
+    <a class="btn ghost pdf" href="Faceless-Video-Director-Guide.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 14h8M8 18h5"/></svg>Get the PDF guide</a>
+    <button class="btn ghost" data-open>How do I install it?</button>
+   </div>
+   <p class="small"><b>No email. No credit card.</b> Works in the Claude desktop app, on claude.ai and in Claude Code. Install takes about 2 minutes.</p>
+  </div>
+  <div class="stage">
+   <div class="cover" id="cover">
+    <img src="img/p01.webp" alt="The Faceless Video Director guide cover" width="1200" height="1553">
+    <div class="sheen"></div>
+    <div class="badge">Free<br>skill +<br>guide</div>
+   </div>
+   <span class="chip c1">12 parts every time</span>
+   <span class="chip c2">8 video styles</span>
+   <span class="chip c3">58 sound effects</span>
+  </div>
+ </section>
+</div>
+
+<div class="marq"><div class="row" id="mq"></div></div>
+
+<div class="wrap">
+ <!-- LETTER -->
+ <section class="letter rv">
+  <div class="kick">Okay, here's the deal</div>
+  <h2>Most AI scripts are <span class="hl">boring</span>. Mine has a <span class="hlg">director</span>.</h2>
+  <p>You've probably tried this already. You ask an AI for a YouTube script and it hands you a giant wall of text that starts with "Hey guys, welcome back to the channel." Cool. Thanks, robot.</p>
+  <p>Then you still have to figure out the title. And the thumbnail. And what goes on screen for every single line. And which facts it just made up with total confidence.</p>
+  <p>So I built a skill that makes Claude act like a real video director. Same 12 parts, same order, every time. It even <b>grades its own work</b> and fixes anything under a 7 before you ever see it. (I wish I could do that with my emails.)</p>
+  <span class="note">and it's free. like, actually free.</span>
+ </section>
+
+ <!-- DEMO -->
+ <section class="demo">
+  <div class="chat rv" id="chat">
+   <div class="who">You</div>
+   <div class="you"><span id="typed"></span><span class="cur"></span></div>
+   <div class="who">Claude</div>
+   <div class="pack" id="packT">PRODUCTION PACK · <span id="pc">0</span> of 12 ready</div>
+   <div class="parts" id="parts"></div>
+  </div>
+  <div class="rv">
+   <div class="kick">What you get back</div>
+   <h2>Not a script. A whole <span class="hl">production pack</span>.</h2>
+   <p>One sentence goes in. Out comes the angle, 6 scored titles, 3 thumbnail ideas with ready-to-paste picture prompts, 3 hooks, a retention map, the full script, a shot list with a move and a sound for every beat, voice notes, your upload kit, 3 Shorts and a fact check list.</p>
+   <p>Anything it isn't sure about gets marked <b>CHECK</b>. So it tells you what to verify instead of making stuff up. Which, honestly, is more than I can say for my uncle.</p>
+   <div class="counter">
+    <div><b data-n="12">0</b><span>parts</span></div>
+    <div><b data-n="6">0</b><span>modes</span></div>
+    <div><b data-n="8">0</b><span>video styles</span></div>
+    <div><b data-n="58">0</b><span>sound effects</span></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- COMPARE -->
+ <section class="rv">
+  <div class="kick" style="text-align:center">Side by side</div>
+  <h2 style="text-align:center;margin-top:12px">Regular AI vs. <span class="hlg">the director</span></h2>
+  <div class="vs">
+   <div class="col bad"><h3>Regular AI</h3><ul>
+    <li><span></span>"Hey guys, welcome back..."</li>
+    <li><span></span>One long block of text</li>
+    <li><span></span>Made-up facts, said with confidence</li>
+    <li><span></span>You still plan every shot yourself</li>
+   </ul></div>
+   <div class="col good"><h3>With the skill</h3><ul>
+    <li>Starts inside the story. No greetings.</li>
+    <li>12 parts, same layout every time</li>
+    <li>Unsure facts marked CHECK</li>
+    <li>Every line gets a shot and a source</li>
+   </ul></div>
+  </div>
+ </section>
+
+ <!-- SAMPLE -->
+ <section class="sample">
+  <div class="phone rv">
+   <video src="media/sample.mp4" poster="media/sample.jpg" muted loop playsinline preload="none" id="vid"></video>
+   <img class="tim" src="../../img/tim/point.webp" alt="">
+  </div>
+  <div class="rv">
+   <div class="kick">Then say "build it"</div>
+   <h2>It can even <span class="hl">animate</span> the video.</h2>
+   <p>After any production pack, type <b>build it</b>. In Claude Code it builds the real video file with moving captions, real public domain photos and sound effects. Everywhere else, it walks you through every move in CapCut, DaVinci Resolve or Premiere.</p>
+   <p>That little Short on the left? Made by the skill. Archive documentary style, real 1912 photos. I did not touch it. I just watched it like a proud dad at a school play.</p>
+   <span class="note" style="margin-top:16px">this is the free version. wild, right?</span>
+  </div>
+ </section>
+
+ <!-- INSTALL -->
+ <section id="install">
+  <div class="steps-hd rv">
+   <div class="kick">Install in about 2 minutes</div>
+   <h2>Here's how to <span class="hl">set it up</span></h2>
+   <p>Works in the <b>Claude desktop app</b> (Windows and Mac), on <b>claude.ai</b> in your browser, and in <b>Claude Code</b>. Pick where you use Claude. You only do this once. If you get lost, hit the big button and I'll walk you through it one step at a time.</p>
+  </div>
+  <div class="tabs" data-tabs="page">
+   <button class="tab on" data-lane="app">Desktop app or claude.ai</button>
+   <button class="tab" data-lane="code">Claude Code</button>
+  </div>
+  <div class="lane on" data-lane="app">
+   <div class="steps" id="stApp"></div>
+   <div class="tip"><b>Can't find it?</b> Claude moves its menus around sometimes. Look for <b>Plugins</b>, then <b>Browse</b>, then <b>Add</b>. On some accounts it's <b>Customize</b>, then <b>Skills</b> instead (or go to <code>claude.ai/customize/skills</code>). If Skills isn't there at all, your plan may not include it yet. Claude Code always works.</div>
+  </div>
+  <div class="lane" data-lane="code">
+   <div class="steps" id="stCode"></div>
+   <div class="tip"><b>Can't see the .claude folder?</b> It's hidden. On Windows, type <code>%USERPROFILE%\.claude</code> into the File Explorer address bar. On Mac, press <code>Cmd + Shift + .</code> in Finder. <b>Using the Code tab in the desktop app?</b> That's Claude Code too, so these steps work there. The skill won't show on the Settings, Plugins page. That's normal: it still works.</div>
+  </div>
+  <div class="test rv">
+   <h3>Test it</h3>
+   <p>Open a new chat and paste this:</p>
+   <div class="prompt"><q id="tp">Make me a 10 minute faceless video about why the Titanic's lookouts had no binoculars.</q><button class="copy" data-copy="tp">Copy</button></div>
+   <p>You should get a reply that starts with <b>PRODUCTION PACK</b> and has all 12 parts. If you get a normal script, the skill isn't switched on yet.</p>
+  </div>
+  <div class="mid"><button class="btn lime" data-open>Walk me through it step by step</button></div>
+ </section>
+
+ <!-- FINAL -->
+ <section class="final rv">
+  <img class="tim" src="../../img/tim/front.webp" alt="">
+  <div class="kick">Last chance to be the person with a robot director</div>
+  <h2>Grab it before I <span class="hl">change my mind</span>.</h2>
+  <p>I won't. But it sounded dramatic. Download the skill, read the free 12 page guide, and make your first video plan tonight.</p>
+  <div class="cta">
+   <a class="btn big dl" href="faceless-video-director.zip" download>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 21h16"/></svg>
+    Download the skill
+   </a>
+   <a class="btn ghost" href="Faceless-Video-Director-Guide.pdf" target="_blank" rel="noopener">Get the PDF guide</a>
+  </div>
+  <div class="ps">
+   <p><b>P.S.</b> Free to use and free to share. If a friend is stuck making faceless videos, send them this page. They'll think you're a genius. Let them.</p>
+   <p><b>P.P.S.</b> Got the Tube Search connector in Claude? Then Idea Sprint pulls real breakout videos and real pay numbers from what's working on YouTube right now. Tube Search members can connect it from the app.</p>
+  </div>
+ </section>
+</div>
+</main>
+<footer>Tube Search · The Faceless Video Director · free Claude skill by Craig Caron · Claude is a product of Anthropic. This page is not made by Anthropic.</footer>
+
+<div class="pill" id="pill"><a class="btn dl" href="faceless-video-director.zip" download>Download the free skill</a></div>
+
+<div class="mo" id="mo" role="dialog" aria-modal="true" aria-labelledby="moT">
+ <div class="box">
+  <button class="x" data-close aria-label="Close">&times;</button>
+  <div class="kick">Install guide</div>
+  <h2 id="moT">Let's get you set up</h2>
+  <div class="tabs" data-tabs="modal">
+   <button class="tab on" data-lane="app">Desktop app or claude.ai</button>
+   <button class="tab" data-lane="code">Claude Code</button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div id="msteps"></div>
+  <div class="mnav">
+   <button class="btn ghost" id="mBack">Back</button>
+   <span class="done" id="mDone"></span>
+   <button class="btn lime" id="mNext">Next step</button>
+  </div>
+ </div>
+</div>
+<canvas id="confetti"></canvas>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* content */
+var PARTS=['The angle','6 titles, scored','3 thumbnail ideas','3 hooks','Retention map','Full script','Shot list + motion','Voiceover notes','Upload kit','3 Shorts','Fact check list',"Director's scorecard"];
+var STEPS={
+ app:[
+  ['Download the skill file','Hit the big pink button. You get <code>faceless-video-director.zip</code>. <b>Don\'t unzip it.</b> Claude wants the zip just as it is.','<a class="ui" href="faceless-video-director.zip" download>Download zip</a>'],
+  ['Open Settings','In the Claude desktop app or on claude.ai (same menus in both), click your name or picture in the bottom left corner, then click <b>Settings</b>.','<span class="ui">Settings</span>'],
+  ['Turn on file creation','Click <b>Capabilities</b> and switch on <b>Create and edit files</b> (older accounts call it Code execution and file creation). Skills need it.','<span class="ui sw">Create and edit files</span>'],
+  ['Upload the skill','Go to <b>Settings</b>, then <b>Plugins</b>, then click <b>Browse</b>. Click <b>Add</b> and upload the zip you downloaded. (Some Claude screens show this as <b>Customize</b>, then <b>Skills</b>, then <b>+</b> instead. Same thing, different menu.)','<span class="ui">Upload a skill</span>'],
+  ['Switch it on','Make sure <b>faceless-video-director</b> is switched on in the list. Done. Open a new chat and try the test prompt.','<span class="ui sw">faceless-video-director</span>']
+ ],
+ code:[
+  ['Download and unzip','Download <code>faceless-video-director.zip</code> and unzip it. You get a folder called <b>faceless-video-director</b>.','<a class="ui" href="faceless-video-director.zip" download>Download zip</a>'],
+  ['Move the folder','Put that folder in your skills folder.<br>Windows: <code>C:\\Users\\YOU\\.claude\\skills\\faceless-video-director</code><br>Mac: <code>~/.claude/skills/faceless-video-director</code>','<span class="ui">.claude / skills</span>'],
+  ['Restart Claude Code','Close Claude Code and open it again. It finds the skill by itself and uses it whenever you ask for a video.','<span class="ui">Restart</span>'],
+  ['Try it','Open a new chat and paste the test prompt. You should get a PRODUCTION PACK with all 12 parts back.','<span class="ui">New chat</span>']
+ ]
+};
+
+/* marquee */
+var mq=$('#mq'),h='';PARTS.concat(PARTS).forEach(function(p){h+='<span>'+p+'</span>'});mq.innerHTML=h+h;
+
+/* headline letters */
+var d=0;$$('#h1 .ln').forEach(function(ln){var t=ln.textContent;ln.textContent='';t.split(' ').forEach(function(w,wi,arr){var ws=document.createElement('span');ws.style.whiteSpace='nowrap';ws.style.display='inline-block';
+ w.split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.textContent=c;s.style.animationDelay=(0.15+d*0.035)+'s';d++;ws.appendChild(s)});ln.appendChild(ws);if(wi<arr.length-1)ln.appendChild(document.createTextNode(' '))})});
+
+/* steps on page */
+function stepsHtml(k){return STEPS[k].map(function(s,i){return '<div class="step rv"><div class="n">'+(i+1)+'</div><div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>'+s[2]+'</div>'}).join('')}
+$('#stApp').innerHTML=stepsHtml('app');$('#stCode').innerHTML=stepsHtml('code');
+
+/* tabs */
+$$('[data-tabs]').forEach(function(g){$$('.tab',g).forEach(function(b){b.onclick=function(){
+ $$('.tab',g).forEach(function(x){x.classList.toggle('on',x===b)});
+ if(g.dataset.tabs==='page'){$$('#install .lane').forEach(function(l){l.classList.toggle('on',l.dataset.lane===b.dataset.lane)});check()}
+ else{M.k=b.dataset.lane;M.i=0;paint()}
+}})});
+
+/* reveal by position (plus a safety net) */
+var prog=$('#prog'),pill=$('#pill'),hero=$('.hero');
+function check(){var vh=innerHeight;$$('.rv:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.88&&r.bottom>0){el.classList.add('in');if(el.id==='chat')runDemo();if(el.querySelector('[data-n]'))count(el)}});
+ var st=scrollY,mx=document.documentElement.scrollHeight-vh;prog.style.width=(mx>0?st/mx*100:0)+'%';
+ pill.classList.toggle('show',hero.getBoundingClientRect().bottom<0&&$('.final').getBoundingClientRect().top>vh);
+ var v=$('#vid'),vr=v.getBoundingClientRect();if(vr.top<vh&&vr.bottom>0){if(v.paused){v.preload='auto';v.play().catch(function(){})}}else if(!v.paused)v.pause()}
+addEventListener('scroll',check,{passive:true});addEventListener('resize',check);setTimeout(check,60);setTimeout(function(){$$('.rv').forEach(function(e){if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in')})},4000);
+
+/* counters */
+function count(root){$$('[data-n]',root).forEach(function(b){var n=+b.dataset.n,t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})}
+
+/* typing demo */
+var LINES=["Make me a video about the town that's been on fire for 60 years","Give me 10 ideas for a true crime channel","Plan my first 10 videos for a money channel"],li=0,demoOn=false;
+var partsEl=$('#parts');partsEl.innerHTML=PARTS.map(function(p){return '<div class="part"><i></i>'+p+'</div>'}).join('');
+function runDemo(){if(demoOn)return;demoOn=true;cycle()}
+function cycle(){var t=LINES[li++%LINES.length],i=0,ty=$('#typed'),pc=$('#pc'),pk=$('#packT'),ps=$$('.part');
+ ty.textContent='';pk.classList.remove('on');ps.forEach(function(p){p.classList.remove('on')});pc.textContent='0';
+ (function type(){ty.textContent=t.slice(0,++i);if(i<t.length)setTimeout(type,34+Math.random()*40);else setTimeout(function(){pk.classList.add('on');var j=0;(function pop(){ps[j].classList.add('on');pc.textContent=j+1;if(++j<ps.length)setTimeout(pop,190);else setTimeout(cycle,3600)})()},500)})()}
+
+/* cover tilt */
+var cv=$('#cover'),stg=$('.stage');stg.addEventListener('mousemove',function(e){var r=stg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;cv.style.transform='rotate('+(-3+x*4)+'deg) translate('+(x*10)+'px,'+(y*10)+'px) scale(1.02)'});
+stg.addEventListener('mouseleave',function(){cv.style.transform=''});
+
+/* copy buttons */
+$$('[data-copy]').forEach(function(b){b.onclick=function(){var t=document.getElementById(b.dataset.copy).textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()});b.textContent='Copied!';b.classList.add('ok');setTimeout(function(){b.textContent='Copy';b.classList.remove('ok')},1600)}});
+
+/* modal */
+var mo=$('#mo'),M={k:'app',i:0};
+function paint(){var s=STEPS[M.k];$('#dots').innerHTML=s.map(function(_,i){return '<i class="'+(i<=M.i?'on':'')+'"></i>'}).join('');
+ $('#msteps').innerHTML=s.map(function(x,i){return '<div class="mstep'+(i===M.i?' on':'')+'"><div class="mhead"><div class="n">'+(i+1)+'</div><h3>'+x[0]+'</h3></div><div class="mbody"><p>'+x[1]+'</p>'+x[2]+'</div></div>'}).join('');
+ $('#mBack').style.visibility=M.i?'visible':'hidden';var last=M.i===s.length-1;$('#mNext').textContent=last?"I'm done!":'Next step';$('#mDone').textContent=last?'you did it!':'step '+(M.i+1)+' of '+s.length}
+function openMo(){paint();mo.classList.add('open');setTimeout(function(){$('#mNext').focus()},300)}
+function closeMo(){mo.classList.remove('open')}
+$$('[data-open]').forEach(function(b){b.onclick=openMo});
+$$('[data-close]').forEach(function(b){b.onclick=closeMo});
+mo.addEventListener('click',function(e){if(e.target===mo)closeMo()});
+addEventListener('keydown',function(e){if(e.key==='Escape')closeMo();if(mo.classList.contains('open')){if(e.key==='ArrowRight')$('#mNext').click();if(e.key==='ArrowLeft'&&M.i)$('#mBack').click()}});
+$('#mBack').onclick=function(){if(M.i>0){M.i--;paint()}};
+$('#mNext').onclick=function(){if(M.i<STEPS[M.k].length-1){M.i++;paint()}else{var r=$('#mNext').getBoundingClientRect();burst(r.left+r.width/2,r.top);setTimeout(closeMo,900)}};
+
+/* downloads: confetti, then offer the install guide */
+$$('.dl').forEach(function(a){a.addEventListener('click',function(e){var r=a.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);if(!mo.classList.contains('open'))setTimeout(function(){M.i=0;openMo();if(M.k==='app'){M.i=1;paint()}},1100)})});
+
+/* confetti */
+var cf=$('#confetti'),cx=cf.getContext('2d'),bits=[],cfOn=false,COL=['#d4ff3a','#ff2e9a','#2ee6ff','#ffd84a','#8a5cff','#fff'];
+function size(){cf.width=innerWidth;cf.height=innerHeight}size();addEventListener('resize',size);
+function burst(x,y){for(var i=0;i<140;i++){var a=Math.random()*Math.PI*2,v=5+Math.random()*11;bits.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:6+Math.random()*7,h:4+Math.random()*5,c:COL[i%COL.length],l:90+Math.random()*50})}if(!cfOn){cfOn=true;requestAnimationFrame(cfLoop)}}
+function cfLoop(){cx.clearRect(0,0,cf.width,cf.height);bits=bits.filter(function(b){return b.l>0});bits.forEach(function(b){b.vy+=.32;b.vx*=.985;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;b.l--;cx.save();cx.globalAlpha=Math.min(1,b.l/30);cx.translate(b.x,b.y);cx.rotate(b.r);cx.fillStyle=b.c;cx.fillRect(-b.w/2,-b.h/2,b.w,b.h);cx.restore()});if(bits.length)requestAnimationFrame(cfLoop);else{cfOn=false;cx.clearRect(0,0,cf.width,cf.height)}}
+
+/* starfield (light, pauses when the tab is hidden) */
+var sk=$('#sky'),sx=sk.getContext('2d'),stars=[];
+function skySize(){sk.width=innerWidth;sk.height=innerHeight;stars=[];for(var i=0;i<130;i++)stars.push({x:Math.random()*sk.width,y:Math.random()*sk.height,z:Math.random()*1.6+.3,t:Math.random()*6.28})}skySize();addEventListener('resize',skySize);
+var lastY=scrollY;
+(function sky(){if(!document.hidden){var dy=scrollY-lastY;lastY=scrollY;sx.clearRect(0,0,sk.width,sk.height);stars.forEach(function(s){s.t+=.03;s.y-=dy*s.z*.25+s.z*.15;if(s.y<0)s.y+=sk.height;if(s.y>sk.height)s.y-=sk.height;sx.globalAlpha=.35+.45*Math.sin(s.t)*.5+.3;sx.fillStyle=s.z>1.4?'#d4ff3a':s.z>1.1?'#ffd0f0':'#fff';sx.beginPath();sx.arc(s.x,s.y,s.z,0,6.28);sx.fill()})}requestAnimationFrame(sky)})();
+})();
+</script>
+</body>
+</html>

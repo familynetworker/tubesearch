@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Be right back · Trucks CB Sales</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Teko:wght@400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:D7;src:url(https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000;color:#fff;font-family:Teko,sans-serif}
+#bg{position:absolute;inset:0}
+.logo{position:absolute;left:50%;top:50px;width:520px;transform:translateX(-50%);filter:drop-shadow(0 8px 24px rgba(63,111,224,.7))}
+.logo img{width:100%}
+h1{position:absolute;left:0;right:0;top:250px;text-align:center;font-family:Bungee;font-size:150px;line-height:1;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 6px 0 #5a1c0a) drop-shadow(0 0 40px rgba(255,140,40,.7));animation:flick 5s infinite}
+h1 span{background:linear-gradient(180deg,#fff6d8,#ffc23d 40%,#ff8a2a 70%,#d8401c);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes flick{0%,90%,100%{opacity:1}91%{opacity:.4}92%{opacity:1}95%{opacity:.6}96%{opacity:1}}
+.sub{position:absolute;left:0;right:0;top:430px;text-align:center;font-size:54px;letter-spacing:4px;color:#7fb0ff;text-shadow:0 0 16px rgba(127,176,255,.8)}
+.sb{position:absolute;left:50%;top:540px;transform:translateX(-50%);display:flex;align-items:center;gap:26px;padding:18px 40px;border-radius:24px;background:rgba(4,6,16,.85);border:3px solid #24407a;box-shadow:0 0 40px rgba(63,111,224,.4)}
+.sb .dot{width:28px;height:28px;border-radius:50%;background:#39ff7a;box-shadow:0 0 18px #39ff7a;animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.25}}
+.sb b{font-family:Bungee;font-size:40px;letter-spacing:4px}
+.sb span{font-family:D7;font-size:56px;color:#38d6ff;text-shadow:0 0 14px #38d6ff}
+.cnt{position:absolute;left:0;right:0;top:700px;text-align:center;font-family:Caveat;font-size:64px;color:#ffc23d;transform:rotate(-2deg);text-shadow:0 3px 8px #000}
+.truck{position:absolute;bottom:80px;width:300px;animation:drive 16s linear infinite}
+.truck img{width:100%;filter:drop-shadow(0 12px 18px rgba(0,0,0,.85));animation:bob 1.2s ease-in-out infinite}
+@keyframes drive{from{left:-340px}to{left:1960px}}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-1deg)}}
+.tick{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,#ff9a3a,#e2531c);overflow:hidden;white-space:nowrap;display:flex;align-items:center}
+.tick .mv{display:inline-block;font-weight:700;font-size:44px;padding-top:6px;color:#1a0a02;animation:mv var(--dur,40s) linear infinite}
+@keyframes mv{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style></head>
+<body>
+<canvas id="bg" width="1920" height="1080"></canvas>
+<div class="logo"><img src="img/logo.png?v=2" alt=""></div>
+<h1><span>BE RIGHT BACK</span></h1>
+<div class="sub">STAY TUNED, THE ROLL CALL CONTINUES IN A MOMENT</div>
+<div class="sb"><i class="dot"></i><b>STANDING BY ON CHANNEL</b><span id="ch">21</span></div>
+<div class="cnt" id="cnt"></div>
+<div class="truck"><img src="img/radiologo.png" alt=""></div>
+<div class="tick"><div class="mv" id="tk"></div></div>
+<script src="common.js?v=6"></script>
+<script>
+(function(){
+var S=TCB.load(), E=TCB.esc, rev=null;
+TCB.sky(document.getElementById('bg'),{horizon:0.74});
+function paint(){
+  document.getElementById('ch').textContent=S.ch;
+  var n=(S.checkins||[]).length;
+  document.getElementById('cnt').textContent=n?(n+(n===1?' station has':' stations have')+' checked in so far tonight!'):'Grab a coffee, we\'ll be right back!';
+  var one=E(S.ticker||'')+' &nbsp;★&nbsp; '; var tk=document.getElementById('tk'); tk.innerHTML=one+one+one+one; tk.style.setProperty('--dur',Math.max(25,(S.ticker||'').length*0.32)+'s');
+}
+setInterval(function(){ var n=TCB.load(); if(n.rev!==rev){ rev=n.rev; S=n; paint(); } },1000);
+paint();
+})();
+</script>
+</body></html>
